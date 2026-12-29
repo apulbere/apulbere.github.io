@@ -1,5 +1,5 @@
 ---
-title: Running a Java Spring App with a Database in the Browser
+title: Running a Java Spring App with PostgreSQL in the Browser
 tags: [java, spring-boot, spring-aot, graalvm, webassembly, postgresql]
 images: [/images/java-spring-in-browser.png]
 ---
