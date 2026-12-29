@@ -1,0 +1,3 @@
+{{- /* ```mermaid fences: emit the source; extend_post_content.html loads Mermaid only on pages that set this flag. */ -}}
+{{- .Page.Store.Set "hasMermaid" true -}}
+<pre class="mermaid">{{ .Inner }}</pre>
