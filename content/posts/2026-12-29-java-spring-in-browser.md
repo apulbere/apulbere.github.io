@@ -85,7 +85,7 @@ flowchart LR
     query -- "consumes" --> events
 ```
 
-I have to say it once more, this is not an orthodox way to demo Java apps (is it even Java after this butchering?), but it was a fun way for me to experiment. And I got a nice animation to show how money moves in the ledger.
+The original ledger services are still deployable as regular web services. The web demo is a separate module built automatically as described above. Of course, this is not an orthodox way to demo Java apps (is it even Java after this butchering?), but it was a fun way for me to experiment. And I got a nice animation to show how money moves in the ledger.
 
 ![Money moving between accounts, from card hold to clearing](/images/ledger-card-hold-to-clearing.gif)
 
