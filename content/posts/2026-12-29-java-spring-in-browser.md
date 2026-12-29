@@ -3,7 +3,9 @@ title: Running a Java Spring App with PostgreSQL in the Browser
 tags: [java, spring-boot, spring-aot, graalvm, webassembly, postgresql]
 images: [/images/java-spring-in-browser.png]
 ---
-I was looking for a way to quickly demo and experiment more with different transaction scenarios in the [ledger I built recently](/2026/11/22/sdd-ai/). But deploying and hosting a web server is not free, and besides that, the app is not stateless. Adding safeguards against abuse is a bit of overkill for a demo. So it got me thinking if is there a way to ship and run Java the same way a front-end engineer does - in the browser. It seems there is: GraalVM Web Image and WebAssembly.
+I was looking for a way to quickly demo and experiment more with different transaction scenarios in the [ledger I built recently](/2026/11/22/sdd-ai/). But deploying and hosting a web server is not free, and besides that, the app is not stateless. Adding safeguards against abuse is a bit of overkill for a demo. So it got me thinking if there is a way to ship and run Java the same way a front-end engineer does - in the browser. It seems there is: GraalVM Web Image and WebAssembly.
+
+Live demo: <https://adrian.md/ledger/>
 
 The biggest challenge for me was to continuously evolve the ledger and keep this demo image up to date with little to no manual intervention on each merge to main. Also, not to change the codebase for the sole benefit of the demo app.
 
@@ -41,6 +43,7 @@ flowchart LR
    page[Page<br/>HTML, CSS, JavaScript]
    end
    pglite[PGlite<br/>Postgres, already compiled to WebAssembly]
+   aot[Spring AOT<br/>generates startup code and proxies]
    graal[GraalVM Web Image]
    subgraph dist[dist/]
    sql[migrations.sql<br/>openapi/]
@@ -48,13 +51,14 @@ flowchart LR
    html[index.html<br/>main.js]
    pg[pglite/]
    end
-   contracts -- "copied" ---> sql
-   java -- "javac" --> graal
+   contracts -- "copied" ----> sql
+   java -- "javac" --> aot
    libs --> graal
-   adapters -- "javac" --> graal
+   adapters -- "javac" --> aot
+   aot --> graal
    graal -- "used methods as WebAssembly" --> wasm
-   page -- "copied" ---> html
-   pglite -- "npm" ---> pg
+   page -- "copied" ----> html
+   pglite -- "npm" ----> pg
 ```
 
 When you open the page, the following happens:
@@ -81,7 +85,11 @@ flowchart LR
     query -- "consumes" --> events
 ```
 
-Check out the [full PR](https://github.com/apulbere/ledger/pull/12) for this change in the original ledger repo.
+I have to say it once more, this is not an orthodox way to demo Java apps (is it even Java after this butchering?), but it was a fun way for me to experiment. And I got a nice animation to show how money moves in the ledger.
+
+![Money moving between accounts, from card hold to clearing](/images/ledger-card-hold-to-clearing.gif)
+
+Check out the [full PR](https://github.com/apulbere/ledger/pull/12) in the original ledger repo.
 
 ### Links
 * [GraalVM Web Image](https://www.graalvm.org/latest/reference-manual/web-image/)
