@@ -1,3 +1,4 @@
+{{- if .Store.Get "hasMermaid" }}{{ partial "mermaid.html" . }}{{ end }}
 {{- if and .IsPage (eq .Section "posts") }}
 {{- with site.RegularPages.Related . | first 3 }}
 <nav class="related-posts" aria-label="Related posts">

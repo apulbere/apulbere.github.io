@@ -1,0 +1,25 @@
+{{- /*
+  Render ```mermaid diagrams, matching the light/dark theme and redrawing when it is toggled.
+  Called from extend_post_content.html, not extend_footer.html: PaperMod caches the footer across pages.
+*/ -}}
+<script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.esm.min.mjs";
+
+    const root = document.documentElement;
+    const diagrams = [...document.querySelectorAll("pre.mermaid")];
+    const sources = diagrams.map((el) => el.textContent);
+
+    async function render() {
+        mermaid.initialize({ startOnLoad: false, theme: root.dataset.theme === "dark" ? "dark" : "default" });
+        diagrams.forEach((el, i) => {
+            el.removeAttribute("data-processed");
+            el.textContent = sources[i];
+        });
+        await mermaid.run({ nodes: diagrams, suppressErrors: true });
+    }
+
+    // Queue renders so quick theme toggles can't overlap
+    let queue = render();
+    new MutationObserver(() => { queue = queue.then(render, render); })
+        .observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+</script>

@@ -1,0 +1,5 @@
+.post-content pre.mermaid {
+    background: none;
+    text-align: center;
+    overflow-x: auto;
+}
